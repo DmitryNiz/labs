@@ -8,7 +8,7 @@ public class Coordinates extends Component{
     private Float x; //Значение поля должно быть больше -893, Поле не может быть null
     private int y;
 
-    private Coordinates(Float x, int y) {
+    public Coordinates(Float x, int y) {
         super();
         this.x = x;
         this.y = y;
@@ -20,6 +20,14 @@ public class Coordinates extends Component{
         public Component build() {
             Component component = new Coordinates(askX(), askY());
             return component;
+        }
+
+        @Override
+        public void update(Component component) {
+            if (component instanceof Coordinates coordinates) {
+                coordinates.setX(askX());
+                coordinates.setY(askY());
+            }
         }
 
         public Float askX() {

@@ -24,6 +24,15 @@ public class Location extends Component{
             return component;
         }
 
+        @Override
+        public void update(Component component){
+            if (component instanceof Location location) {
+                location.setX(askX());
+                location.setY(askY());
+                location.setName(askName());
+            }
+        }
+
         public String askName() {
             System.out.print("Введите название локации :");
             return Runner.getScanner().nextLine();
@@ -43,5 +52,17 @@ public class Location extends Component{
     @Override
     public int hashCode() {
         return Objects.hash(name, x, y);
+    }
+
+    public void setY(Float y) {
+        this.y = y;
+    }
+
+    public void setX(float x) {
+        this.x = x;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

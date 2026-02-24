@@ -11,8 +11,6 @@ public class Update extends CommandWithArgs{
 
     @Override
     public void execute(String[] args) {
-        int id = Integer.parseInt(args[1]);
-        getCollectionManager().getElementById(id);
-        getComponentManager().buildNewSample();
+        Component component = getCollectionManager().getElementById(Integer.parseInt(args[1]));
     }
 }

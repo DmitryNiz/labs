@@ -10,7 +10,7 @@ public class RemoveLower extends CommandWithArgs {
 
     @Override
     public void execute(String[] args) {
-        int givenElementHash = getComponentManager().buildNewSample(args[1]).hashCode();
+        int givenElementHash = getComponentManager().defineBuilder(args[1]).build().hashCode();
         getCollectionManager().getComponents().removeIf(group -> group.hashCode() < givenElementHash);
     }
 }

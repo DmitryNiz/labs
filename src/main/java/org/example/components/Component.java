@@ -15,6 +15,6 @@ public class Component {
 
     public abstract static class Builder {
         public abstract Component build();
+        public abstract void update(Component component);
     }
-
 }

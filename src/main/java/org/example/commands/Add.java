@@ -10,6 +10,6 @@ public class Add extends CommandWithArgs {
 
     @Override
     public void execute(String[] args) {
-        getCollectionManager().getComponents().add(getComponentManager().buildNewSample(args[1]));
+        getCollectionManager().getComponents().add(getComponentManager().defineBuilder(args[1]).build());
     }
 }

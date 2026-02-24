@@ -12,7 +12,11 @@ public class ComponentManager {
         componentPull.put(name, component);
     }
 
-    public Component buildNewSample(String pattern) {
-        return componentPull.get(pattern).build();
+    public Component.Builder defineBuilder(String pattern) {
+        return componentPull.get(pattern);
+    }
+
+    public Component.Builder defineBuilder(Component component) {
+        return componentPull.get(pattern);
     }
 }
