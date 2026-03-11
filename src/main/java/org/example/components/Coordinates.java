@@ -2,9 +2,17 @@ package org.example.components;
 
 import org.example.Runner.Runner;
 
+import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.Scanner;
 
-public class Coordinates extends Component{
+/**
+ * Класс, представляющий координаты в двумерном пространстве.
+ * Наследуется от Component.
+ * @see Component
+ * @author DmitryNiz
+ */
+public class Coordinates extends Component {
     private Float x; //Значение поля должно быть больше -893, Поле не может быть null
     private int y;
 
@@ -14,31 +22,71 @@ public class Coordinates extends Component{
         this.y = y;
     }
 
-    public static class Builder extends Component.Builder {
-
-        @Override
-        public Component build() {
-            Component component = new Coordinates(askX(), askY());
-            return component;
+    /**
+     * Строитель для создания объектов {@link Coordinates}.
+     * Обеспечивает пошаговый ввод координат через Scanner.
+     *
+     * @see Coordinates
+     * @see Component.Builder
+     */
+    public static class Builder extends Component.Builder<Coordinates> {
+        public Builder(Scanner scanner) {
+            super(scanner);
         }
 
+        /**
+         * Строит объект Coordinates, запрашивая у пользователя значения X и Y.
+         * @return новый объект Coordinates с введенными координатами
+         */
         @Override
-        public void update(Component component) {
-            if (component instanceof Coordinates coordinates) {
-                coordinates.setX(askX());
-                coordinates.setY(askY());
-            }
+        public Coordinates build() {
+            return new Coordinates(askX(), askY());
         }
 
+        /**
+         * Запрашивает у пользователя ввод координаты X.
+         * @return введенная координата X.
+         */
         public Float askX() {
-            System.out.print("Введите X координату :");
-            return Float.parseFloat(Runner.getScanner().nextLine());
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите X координату :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                if (scannerLine.isEmpty()) throw new NumberFormatException();
+                Float variable = Float.parseFloat(scannerLine);
+                return variable;
+            } catch (NumberFormatException | NoSuchElementException e) {
+                System.out.println("Указаны неверные данные!");
+                askX();
+            }
+            return null;
         }
-
+        /**
+         * Запрашивает у пользователя ввод координаты Y.
+         * @return введенная координата Y.
+         */
         public int askY() {
-            System.out.print("Введите Y координату :");
-            return Integer.parseInt(Runner.getScanner().nextLine());
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите Y координату :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                int variable = Integer.parseInt(scannerLine);
+                if (scannerLine.isEmpty() || variable < -893) throw new NumberFormatException();
+                return variable;
+            } catch (NumberFormatException | NoSuchElementException e) {
+                System.out.println("Указаны неверные данные!");
+                askY();
+            }
+            return 0;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Координата X : " + x + "\n" +
+                "Координата Y : " + y;
     }
 
     @Override
@@ -46,11 +94,11 @@ public class Coordinates extends Component{
         return Objects.hash(x, y);
     }
 
-    public void setX(Float x) {
-        this.x = x;
-    }
-
-    public void setY(int y) {
-        this.y = y;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Coordinates coordinates = (Coordinates) o;
+        return Objects.equals(x, coordinates.x) && Objects.equals(y, coordinates.y);
     }
 }

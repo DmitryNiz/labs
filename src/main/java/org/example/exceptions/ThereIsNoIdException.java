@@ -1,4 +1,7 @@
 package org.example.exceptions;
 
-public class ThereIsNoIdException extends RuntimeException {
-}
+/**
+ * Выбрасывается если такого ID коллекции нет.
+ * @author DmitryNiz
+ */
+public class ThereIsNoIdException extends RuntimeException {}

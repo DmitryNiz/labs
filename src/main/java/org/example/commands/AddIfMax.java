@@ -1,10 +1,33 @@
 package org.example.commands;
 
+import org.example.components.StudyGroup;
 import org.example.managers.CollectionManager;
-import org.example.managers.ComponentManager;
 
-public class AddIfMax extends CommandWithArgs {
-    public AddIfMax(CollectionManager collectionManager, ComponentManager componentManager) {
-        super("add_if_max", "добавить новый элемент в коллекцию", collectionManager, componentManager);
+import java.util.Comparator;
+import java.util.Optional;
+
+/**
+ * Команда добавляет новый элемент в коллекцию если его Hash больше чем у остальных ее элементов.
+ * Наследуется от CollectionCommand.
+ * @see CollectionCommand
+ * @author DmitryNiz
+ */
+public class AddIfMax extends CollectionCommand {
+    public AddIfMax(CollectionManager collectionManager) {
+        super("add_if_max", "добавить новый элемент в коллекцию", collectionManager);
+    }
+
+    /**
+     * Метод исполнения команды.
+     * @param args параметры исполнения (там где нужны).
+     */
+    @Override
+    public void execute(String[] args) {
+        StudyGroup studyGroup = new StudyGroup.Builder(getScanner()).build();
+        int givenElementHash = studyGroup.hashCode();
+        Optional<StudyGroup> maxStudyGroup = getCollectionManager().getCollection().stream().max(Comparator.comparing(collection -> collection.hashCode()));
+        if (maxStudyGroup.hashCode() < givenElementHash) {
+            getCollectionManager().getCollection().add(studyGroup);
+        }
     }
 }

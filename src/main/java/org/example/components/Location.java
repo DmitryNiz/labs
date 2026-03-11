@@ -3,8 +3,15 @@ package org.example.components;
 import org.example.Runner.Runner;
 
 import java.util.Objects;
+import java.util.Scanner;
 
-public class Location extends Component{
+/**
+ * Класс, представляющий некую локацию.
+ * Наследуется от Component.
+ * @see Component
+ * @author DmitryNiz
+ */
+public class Location extends Component {
     private float x;
     private Float y; //Поле не может быть null
     private String name;//Поле может быть null
@@ -16,37 +23,94 @@ public class Location extends Component{
         this.y = y;
     }
 
-    public static class Builder extends Component.Builder {
-
-        @Override
-        public Component build() {
-            Component component = new Location(askName(), askX(), askY());
-            return component;
+    /**
+     * Строитель для создания объектов {@link Location}.
+     * Обеспечивает пошаговый ввод координат через Scanner.
+     *
+     * @see Location
+     * @see Component.Builder
+     */
+    public static class Builder extends Component.Builder<Location> {
+        public Builder(Scanner scanner) {
+            super(scanner);
         }
 
+        /**
+         * Строит объект Location, запрашивая у пользователя значения X, Y и Name.
+         * @return новый объект Location с введенными координатами и именем.
+         */
         @Override
-        public void update(Component component){
-            if (component instanceof Location location) {
-                location.setX(askX());
-                location.setY(askY());
-                location.setName(askName());
-            }
+        public Location build() {
+            return new Location(askName(), askX(), askY());
         }
 
+        /**
+         * Запрашивает у пользователя ввод имени.
+         * @return введенное имя.
+         */
         public String askName() {
-            System.out.print("Введите название локации :");
-            return Runner.getScanner().nextLine();
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите название локации :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                if (scannerLine.isEmpty()) {
+                    return null;
+                }
+                ;
+                return scannerLine;
+            } catch (NumberFormatException e) {
+                System.out.println("Указаны не верные данные!");
+                askName();
+            }
+            return null;
         }
 
+        /**
+         * Запрашивает у пользователя ввод координаты X.
+         * @return введенная координата X.
+         */
         public float askX() {
-            System.out.print("Введите X координату :");
-            return Float.parseFloat(Runner.getScanner().nextLine());
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите X координату :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                Float variable = Float.parseFloat(scannerLine);
+                return variable;
+            } catch (NumberFormatException e) {
+                System.out.println("Указаны не верные данные!");
+                askX();
+            }
+            return 0;
         }
 
+        /**
+         * Запрашивает у пользователя ввод координаты Y.
+         * @return введенная координата Y.
+         */
         public Float askY() {
-            System.out.print("Введите Y координату :");
-            return Float.parseFloat(Runner.getScanner().nextLine());
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите Y координату :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                if (scannerLine.isEmpty()) throw new NumberFormatException();
+                Float variable = Float.parseFloat(scannerLine);
+                return variable;
+            } catch (NumberFormatException e) {
+                System.out.println("Указаны не верные данные!");
+                askY();
+            }
+            return null;
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Имя : " + name + "\n" +
+                "Координата X : " + x + "\n" +
+                "Координата Y : " + y;
     }
 
     @Override
@@ -54,15 +118,11 @@ public class Location extends Component{
         return Objects.hash(name, x, y);
     }
 
-    public void setY(Float y) {
-        this.y = y;
-    }
-
-    public void setX(float x) {
-        this.x = x;
-    }
-
-    public void setName(String name) {
-        this.name = name;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Location location = (Location) o;
+        return Objects.equals(name, location.name) && x == location.x && Objects.equals(y, location.y);
     }
 }

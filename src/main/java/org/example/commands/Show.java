@@ -3,19 +3,30 @@ package org.example.commands;
 import org.example.components.Component;
 import org.example.managers.CollectionManager;
 
-public class Show extends Command {
+/**
+ * Команда выводит строковое представление всех элементов коллекции.
+ * Наследуется от CollectionCommand.
+ * @see CollectionCommand
+ * @author DmitryNiz
+ */
+public class Show extends CollectionCommand {
 
-    private CollectionManager groupManager;
-
-    public Show(CollectionManager groupManager) {
-        super("show", "вывести в стандартный поток вывода все элементы коллекции в строковом представлении");
-        this.groupManager = groupManager;
+    public Show(CollectionManager collectionManager) {
+        super("show", "вывести в стандартный поток вывода все элементы коллекции в строковом представлении", collectionManager);
     }
 
+    /**
+     * Метод исполнения команды.
+     * @param args параметры исполнения (там где нужны).
+     */
     @Override
     public void execute(String[] args) {
-        for (Component group : groupManager.getComponents()) {
-            System.out.print(group.toString());
+        if (!getCollectionManager().getCollection().isEmpty()) {
+            for (Component group : getCollectionManager().getCollection()) {
+                System.out.print(group.toString());
+            }
+        }else {
+            System.out.println("Коллекция пуста!");
         }
     }
 }

@@ -1,17 +1,27 @@
 package org.example.components;
 
 import org.example.Runner.Runner;
+import org.example.exceptions.NotOriginalPassIdException;
+import org.example.managers.CollectionManager;
 
+import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.Scanner;
 
-public class Person extends Component{
+/**
+ * Класс, представляющий некую персону.
+ * Наследуется от Component.
+ * @see Component
+ * @author DmitryNiz
+ */
+public class Person extends Component {
     private String name; //Поле не может быть null, Строка не может быть пустой
     private double height; //Значение поля должно быть больше 0
     private Float weight; //Поле может быть null, Значение поля должно быть больше 0
     private String passportID; //Значение этого поля должно быть уникальным, Длина строки не должна быть больше 39, Поле не может быть null
-    private Component location; //Поле не может быть null
+    private Location location; //Поле не может быть null
 
-    private Person(String name, double height, Float weight, String passportID, Component location) {
+    private Person(String name, double height, Float weight, String passportID, Location location) {
         super();
         this.name = name;
         this.height = height;
@@ -20,43 +30,143 @@ public class Person extends Component{
         this.location = location;
     }
 
-    public static class Builder extends Component.Builder {
+    /**
+     * Строитель для создания объектов {@link Person}.
+     * Обеспечивает пошаговый ввод координат через Scanner.
+     *
+     * @see Person
+     * @see Component.Builder
+     */
+    public static class Builder extends Component.Builder<Person> {
+        public Builder(Scanner scanner) {
+            super(scanner);
+        }
 
+        /**
+         * Строит объект Person, запрашивая у пользователя значения Name, Height, Weight, PassportId и Location.
+         * @return новый объект Person с введенными значениями.
+         */
         @Override
-        public Component build() {
-            Component component = new Person(askName(), askHeight(), askWeight(), askPassportId(), askLocation());
-            return component;
+        public Person build() {
+            return new Person(askName(), askHeight(), askWeight(), askPassportId(), askLocation());
         }
 
+        /**
+         * Запрашивает у пользователя ввод имени.
+         * @return введенное имя.
+         */
         public String askName() {
-            System.out.print("Введите имя :");
-            return Runner.getScanner().nextLine();
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите имя :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                if (scannerLine.isEmpty()) throw new NumberFormatException();
+                return scannerLine;
+            } catch (NumberFormatException | NoSuchElementException e) {
+                System.out.println("Указаны не верные данные!");
+                askName();
+            }
+            return null;
         }
 
+        /**
+         * Запрашивает у пользователя ввод роста.
+         * @return введенный рост.
+         */
         public double askHeight() {
-            System.out.print("Введите рост :");
-            return Double.parseDouble(Runner.getScanner().nextLine());
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите рост :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                double variable = Double.parseDouble(scannerLine);
+                if (scannerLine.isEmpty() || variable <= 0) throw new NumberFormatException();
+                return variable;
+            } catch (NumberFormatException | NoSuchElementException e) {
+                System.out.println("Указаны не верные данные!");
+                askHeight();
+            }
+            return 0;
         }
 
+        /**
+         * Запрашивает у пользователя ввод веса.
+         * @return введенный вес.
+         */
         public Float askWeight() {
-            System.out.print("Введите вес :");
-            return Float.parseFloat(Runner.getScanner().nextLine());
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите вес :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                if (scannerLine.isEmpty()) {
+                    return null;
+                }
+                Float variable = Float.parseFloat(scannerLine);
+                if (variable == 0) throw new NumberFormatException();
+                return variable;
+            } catch (NumberFormatException | NoSuchElementException e) {
+                System.out.println("Указаны не верные данные!");
+                askWeight();
+            }
+            return null;
 
         }
 
+        /**
+         * Запрашивает у пользователя ввод данных паспорта.
+         * @return введенные данные паспорта.
+         */
         public String askPassportId() {
-            System.out.print("Введите паспортные данные :");
-            return Runner.getScanner().nextLine();
-
+            if (Runner.getConsoleMode()) {
+                System.out.print("Введите паспортные данные :");
+            }
+            try {
+                String scannerLine = getScanner().nextLine();
+                if (scannerLine.isEmpty() || scannerLine.length() > 39) throw new NumberFormatException();
+                CollectionManager.addNewPassId(scannerLine);
+                return scannerLine;
+            } catch (NotOriginalPassIdException e) {
+                System.out.println("Такое Id уже указывалось");
+                askPassportId();
+            } catch (NumberFormatException e) {
+                System.out.println("Указаны не верные данные!");
+                askPassportId();
+            }
+            return null;
         }
 
-        public Component askLocation() {
-            return new Location.Builder().build();
+        /**
+         * Создает объект Location.
+         * @return Location.
+         */
+        public Location askLocation() {
+            return new Location.Builder(getScanner()).build();
         }
+    }
+
+    @Override
+    public String toString() {
+        return "Имя : " + name + "\n" +
+                "Рост : " + height + "\n" +
+                "Вес : " + weight + "\n" +
+                "Данные паспорта : " + passportID + "\n" +
+                "== Локация ==\n" + location.toString();
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(name, height, weight, passportID, location);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Person person = (Person) o;
+        return Objects.equals(name, person.name) && height == person.height &&
+                Objects.equals(weight, person.weight) && Objects.equals(passportID, person.passportID)
+                && Objects.equals(location, person.location);
     }
 }

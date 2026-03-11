@@ -1,22 +1,24 @@
 package org.example.commands;
 
-import org.example.exceptions.ThereIsNoIdException;
 import org.example.managers.CollectionManager;
-import org.example.managers.ComponentManager;
 
+/**
+ * Команда удаляет элемент по его id.
+ * Наследуется от CommandWithArgs.
+ * @see CommandWithArgs
+ * @author DmitryNiz
+ */
 public class Remove extends CommandWithArgs {
-    public Remove(CollectionManager collectionManager, ComponentManager componentManager) {
-        super("remove_by_id", "удалить элемент из коллекции по его id", collectionManager, componentManager);
+    public Remove(CollectionManager collectionManager) {
+        super("remove_by_id", "удалить элемент из коллекции по его id", collectionManager);
     }
 
+    /**
+     * Метод исполнения команды.
+     * @param args параметры исполнения (там где нужны).
+     */
     @Override
     public void execute(String[] args) {
-        try {
-            getCollectionManager().getComponents().remove(getCollectionManager().getElementById(Integer.parseInt(args[1])));
-        } catch (ThereIsNoIdException e) {
-            System.out.println("Нет такого ID");
-        } catch (NumberFormatException e) {
-            System.out.println("Неправильный тип данных!!");
-        }
+        getCollectionManager().getCollection().remove(getCollectionManager().getElementById(Integer.parseInt(args[1])));
     }
 }

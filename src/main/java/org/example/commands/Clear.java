@@ -2,16 +2,24 @@ package org.example.commands;
 
 import org.example.managers.CollectionManager;
 
-public class Clear extends Command {
-    private CollectionManager groupManager;
+/**
+ * Команда удаляющая все элементы из коллекции.
+ * Наследуется от CollectionCommand.
+ * @see CollectionCommand
+ * @author DmitryNiz
+ */
+public class Clear extends CollectionCommand {
 
-    public Clear(CollectionManager groupManager) {
-        super("clear", "очистить коллекцию");
-        this.groupManager = groupManager;
+    public Clear(CollectionManager collectionManager) {
+        super("clear", "очистить коллекцию", collectionManager);
     }
 
+    /**
+     * Метод исполнения команды.
+     * @param args параметры исполнения (там где нужны).
+     */
     @Override
     public void execute(String[] args) {
-        groupManager.getComponents().clear();
+        getCollectionManager().getCollection().clear();
     }
 }

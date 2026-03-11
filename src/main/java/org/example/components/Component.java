@@ -1,20 +1,36 @@
 package org.example.components;
 
+import java.util.Scanner;
+
+/**
+ * Базовый компонент системы. Содержит вложенный абстрактный класс Builder
+ * для реализации паттерна "Строитель" (Builder pattern).
+ * @author DmitryNiz
+ */
 public class Component {
-    private int id;
-    static int count = 1;
+    /**
+     * Абстрактный класс для создания объектов типа <T>
+     * @param <T> тип объекта, который будет создаваться строителем
+     */
+    public abstract static class Builder<T> {
+        private Scanner scanner;
 
-    public Component(){
-        this.id = count;
-        count++;
-    }
+        public Builder(Scanner scanner) {
+            this.scanner = scanner;
+        }
 
-    public int getId() {
-        return id;
-    }
+        /**
+         * Создает и возвращает объект типа T.
+         * @return объект типа <T>
+         */
+        public abstract T build();
 
-    public abstract static class Builder {
-        public abstract Component build();
-        public abstract void update(Component component);
+        /**
+         * Возвращает сканер, используемый для чтения входных данных.
+         * @return сканер для чтения данных
+         */
+        public Scanner getScanner() {
+            return scanner;
+        }
     }
 }

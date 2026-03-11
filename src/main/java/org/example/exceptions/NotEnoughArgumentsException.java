@@ -1,4 +1,7 @@
 package org.example.exceptions;
 
-public class NotEnoughArgumentsException extends RuntimeException {
-}
+/**
+ * Выбрасывается если у команды передан лишний или не передан необходимый аргумент.
+ * @author DmitryNiz
+ */
+public class NotEnoughArgumentsException extends RuntimeException {}

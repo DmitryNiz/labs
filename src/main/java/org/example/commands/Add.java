@@ -1,15 +1,25 @@
 package org.example.commands;
 
+import org.example.components.StudyGroup;
 import org.example.managers.CollectionManager;
-import org.example.managers.ComponentManager;
 
-public class Add extends CommandWithArgs {
-    public Add(CollectionManager collectionManager, ComponentManager componentManager) {
-        super("add", "добавить новый элемент в коллекцию", collectionManager, componentManager);
+/**
+ * Команда добавляет новый элемент в коллекцию.
+ * Наследуется от CollectionCommand.
+ * @see CollectionCommand
+ * @author DmitryNiz
+ */
+public class Add extends CollectionCommand {
+    public Add(CollectionManager collectionManager) {
+        super("add", "добавить новый элемент в коллекцию", collectionManager);
     }
 
+    /**
+     * Метод исполнения команды.
+     * @param args параметры исполнения (там где нужны).
+     */
     @Override
     public void execute(String[] args) {
-        getCollectionManager().getComponents().add(getComponentManager().defineBuilder(args[1]).build());
+        getCollectionManager().getCollection().add(new StudyGroup.Builder(getScanner()).build());
     }
 }
