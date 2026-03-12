@@ -5,8 +5,9 @@ import org.example.Runner.Runner;
 /**
  * Команда прекращающая работу программы.
  * Наследуется от Command.
- * @see Command
+ *
  * @author DmitryNiz
+ * @see Command
  */
 public class Exit extends Command {
 
@@ -16,6 +17,7 @@ public class Exit extends Command {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

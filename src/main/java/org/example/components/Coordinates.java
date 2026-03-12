@@ -9,8 +9,9 @@ import java.util.Scanner;
 /**
  * Класс, представляющий координаты в двумерном пространстве.
  * Наследуется от Component.
- * @see Component
+ *
  * @author DmitryNiz
+ * @see Component
  */
 public class Coordinates extends Component {
     private Float x; //Значение поля должно быть больше -893, Поле не может быть null
@@ -36,6 +37,7 @@ public class Coordinates extends Component {
 
         /**
          * Строит объект Coordinates, запрашивая у пользователя значения X и Y.
+         *
          * @return новый объект Coordinates с введенными координатами
          */
         @Override
@@ -45,6 +47,7 @@ public class Coordinates extends Component {
 
         /**
          * Запрашивает у пользователя ввод координаты X.
+         *
          * @return введенная координата X.
          */
         public Float askX() {
@@ -62,8 +65,10 @@ public class Coordinates extends Component {
             }
             return null;
         }
+
         /**
          * Запрашивает у пользователя ввод координаты Y.
+         *
          * @return введенная координата Y.
          */
         public int askY() {

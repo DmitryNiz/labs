@@ -11,8 +11,9 @@ import java.util.Scanner;
 /**
  * Класс, представляющий некую персону.
  * Наследуется от Component.
- * @see Component
+ *
  * @author DmitryNiz
+ * @see Component
  */
 public class Person extends Component {
     private String name; //Поле не может быть null, Строка не может быть пустой
@@ -44,6 +45,7 @@ public class Person extends Component {
 
         /**
          * Строит объект Person, запрашивая у пользователя значения Name, Height, Weight, PassportId и Location.
+         *
          * @return новый объект Person с введенными значениями.
          */
         @Override
@@ -53,6 +55,7 @@ public class Person extends Component {
 
         /**
          * Запрашивает у пользователя ввод имени.
+         *
          * @return введенное имя.
          */
         public String askName() {
@@ -72,6 +75,7 @@ public class Person extends Component {
 
         /**
          * Запрашивает у пользователя ввод роста.
+         *
          * @return введенный рост.
          */
         public double askHeight() {
@@ -92,6 +96,7 @@ public class Person extends Component {
 
         /**
          * Запрашивает у пользователя ввод веса.
+         *
          * @return введенный вес.
          */
         public Float askWeight() {
@@ -116,6 +121,7 @@ public class Person extends Component {
 
         /**
          * Запрашивает у пользователя ввод данных паспорта.
+         *
          * @return введенные данные паспорта.
          */
         public String askPassportId() {
@@ -139,6 +145,7 @@ public class Person extends Component {
 
         /**
          * Создает объект Location.
+         *
          * @return Location.
          */
         public Location askLocation() {

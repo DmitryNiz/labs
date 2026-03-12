@@ -14,8 +14,9 @@ import java.util.Scanner;
 /**
  * Команда исполняющая программу.
  * Наследуется от CommandWithArgs.
- * @see CommandWithArgs
+ *
  * @author DmitryNiz
+ * @see CommandWithArgs
  */
 public class ExecuteScript extends CommandWithArgs {
     private CommandManager commandManager;
@@ -27,6 +28,7 @@ public class ExecuteScript extends CommandWithArgs {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

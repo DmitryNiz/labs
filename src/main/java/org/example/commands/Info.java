@@ -5,8 +5,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда выводит общее представление о коллекции элементов.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class Info extends CollectionCommand {
 
@@ -16,13 +17,14 @@ public class Info extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override
     public void execute(String[] args) {
         System.out.println("=== Информация о коллекции ===");
         System.out.println("Имя коллекции: " + "Groups");
-        System.out.println("Тип коллекции: " + getCollectionManager().getClass().getSimpleName());
+        System.out.println("Тип коллекции: " + getCollectionManager().getCollection().getClass().getSimpleName());
         System.out.println("Размер: " + getCollectionManager().getCollection().size());
     }
 }

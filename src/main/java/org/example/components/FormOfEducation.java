@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 /**
  * Возможные формы обучения.
+ *
  * @author DmitryNiz
  */
 public enum FormOfEducation {
@@ -27,6 +28,7 @@ public enum FormOfEducation {
         /**
          * Запрашивает у пользователя ввод формы обучения и преобразует
          * введенную строку в соответствующий элемент перечисления.
+         *
          * @return выбранная форма обучения.
          */
         @Override

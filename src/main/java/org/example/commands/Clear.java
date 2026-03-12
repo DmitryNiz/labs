@@ -5,8 +5,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда удаляющая все элементы из коллекции.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class Clear extends CollectionCommand {
 
@@ -16,6 +17,7 @@ public class Clear extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

@@ -1,14 +1,14 @@
 package org.example.commands;
 
 import org.example.components.StudyGroup;
-import org.example.exceptions.ThereIsNoIdException;
 import org.example.managers.CollectionManager;
 
 /**
  * Команда обновляет значение элемента коллекции по его id.
  * Наследуется от CollectionCommand.
- * @see CommandWithArgs
+ *
  * @author DmitryNiz
+ * @see CommandWithArgs
  */
 public class Update extends CommandWithArgs {
     public Update(CollectionManager collectionManager) {
@@ -17,6 +17,7 @@ public class Update extends CommandWithArgs {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

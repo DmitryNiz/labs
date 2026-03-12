@@ -9,8 +9,9 @@ import java.util.Optional;
 /**
  * Команда добавляет новый элемент в коллекцию если его Hash больше чем у остальных ее элементов.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class AddIfMax extends CollectionCommand {
     public AddIfMax(CollectionManager collectionManager) {
@@ -19,6 +20,7 @@ public class AddIfMax extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

@@ -9,8 +9,9 @@ import java.util.Scanner;
 /**
  * Класс, представляющий некую учебную группу.
  * Наследуется от Component.
- * @see Component
+ *
  * @author DmitryNiz
+ * @see Component
  */
 public class StudyGroup extends Component {
     private int id;
@@ -54,6 +55,7 @@ public class StudyGroup extends Component {
         /**
          * Строит объект Person, запрашивая у пользователя значения Name, Coordinates, StudentsCount,
          * AverageMark, FormOfEducation, Semester и GroupAdmin.
+         *
          * @return новый объект StudyGroup с введенными значениями.
          */
         @Override
@@ -64,6 +66,7 @@ public class StudyGroup extends Component {
 
         /**
          * Обновляет значения полей элемента коллекции.
+         *
          * @param studyGroup элемент коллекции.
          */
         public void update(StudyGroup studyGroup) {
@@ -78,6 +81,7 @@ public class StudyGroup extends Component {
 
         /**
          * Запрашивает у пользователя ввод имени.
+         *
          * @return введенное имя.
          */
         public String askName() {
@@ -97,6 +101,7 @@ public class StudyGroup extends Component {
 
         /**
          * Создает объект Coordinates.
+         *
          * @return Coordinates.
          */
         public Coordinates askCoordinates() {
@@ -105,6 +110,7 @@ public class StudyGroup extends Component {
 
         /**
          * Запрашивает у пользователя ввод количества студентов.
+         *
          * @return введенное количество.
          */
         public int askStudentsCount() {
@@ -125,6 +131,7 @@ public class StudyGroup extends Component {
 
         /**
          * Запрашивает у пользователя ввод среднего балла обучающихся.
+         *
          * @return введенное средний балл.
          */
         public Double askAverageMark() {
@@ -145,8 +152,10 @@ public class StudyGroup extends Component {
             }
             return null;
         }
+
         /**
          * Создает объект Person.
+         *
          * @return Person.
          */
         public Person askGroupAdmin() {
@@ -167,6 +176,7 @@ public class StudyGroup extends Component {
 
         /**
          * Выбирает значение перечисления FormOfEducation.
+         *
          * @return выбранное значение.
          */
         public FormOfEducation askFormOfEducation() {
@@ -175,6 +185,7 @@ public class StudyGroup extends Component {
 
         /**
          * Выбирает значение перечисления Semester.
+         *
          * @return выбранное значение.
          */
         public Semester askSemester() {

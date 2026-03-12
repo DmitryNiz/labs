@@ -7,8 +7,9 @@ import org.example.managers.CollectionManager;
  * Команда выводит строковое представление объекта Hash поля groupAdmin которого наименьший,
  * не учитывая элементы, где поле groupAdmin null.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class MinByGroupAdmin extends CollectionCommand {
 
@@ -18,6 +19,7 @@ public class MinByGroupAdmin extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

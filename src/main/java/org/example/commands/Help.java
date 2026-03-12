@@ -5,8 +5,9 @@ import org.example.managers.CommandManager;
 /**
  * Команда выводящая имя и описание всех команд.
  * Наследуется от Command.
- * @see Command
+ *
  * @author DmitryNiz
+ * @see Command
  */
 public class Help extends Command {
     private final CommandManager commandManager;
@@ -18,6 +19,7 @@ public class Help extends Command {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

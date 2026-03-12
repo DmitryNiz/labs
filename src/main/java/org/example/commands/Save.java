@@ -5,8 +5,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда сохраняет коллекцию в заданный .json файл.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class Save extends CollectionCommand {
     public Save(CollectionManager collectionManager) {
@@ -15,6 +16,7 @@ public class Save extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

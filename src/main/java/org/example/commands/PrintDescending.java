@@ -10,8 +10,9 @@ import java.util.List;
 /**
  * Команда выводит элементы коллекции в порядке убывания.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class PrintDescending extends CollectionCommand {
     public PrintDescending(CollectionManager collectionManager) {
@@ -20,6 +21,7 @@ public class PrintDescending extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

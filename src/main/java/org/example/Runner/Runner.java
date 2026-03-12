@@ -41,7 +41,7 @@ public class Runner {
                 } catch (ThereIsNoIdException e) {
                     System.out.println("Введено неправильное ID");
                 } catch (NumberFormatException e) {
-                System.out.println("Неправильный тип данных!");
+                    System.out.println("Неправильный тип данных!");
                 }
             }
         } catch (NoSuchElementException e) {
@@ -49,22 +49,30 @@ public class Runner {
         }
     }
 
-    /** Устанавливает флаг завершения программы */
+    /**
+     * Устанавливает флаг завершения программы
+     */
     public static void setExitParameterTrue() {
         exitParameter = true;
     }
 
-    /** @return глобальный сканер */
+    /**
+     * @return глобальный сканер
+     */
     public static Scanner getScanner() {
         return scanner;
     }
 
-    /** @param consoleMode режим работы */
+    /**
+     * @param consoleMode режим работы
+     */
     public static void setConsoleMode(boolean consoleMode) {
         Runner.consoleMode = consoleMode;
     }
 
-    /** @return true если консольный режим */
+    /**
+     * @return true если консольный режим
+     */
     public static boolean getConsoleMode() {
         return consoleMode;
     }

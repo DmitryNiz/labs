@@ -6,8 +6,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда задает элемент и удаляет все элементы коллекции, Hash которых меньше его.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class RemoveLower extends CollectionCommand {
     public RemoveLower(CollectionManager collectionManager) {
@@ -16,6 +17,7 @@ public class RemoveLower extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

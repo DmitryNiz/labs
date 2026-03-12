@@ -8,8 +8,9 @@ import java.util.Scanner;
 /**
  * Класс, представляющий некую локацию.
  * Наследуется от Component.
- * @see Component
+ *
  * @author DmitryNiz
+ * @see Component
  */
 public class Location extends Component {
     private float x;
@@ -37,6 +38,7 @@ public class Location extends Component {
 
         /**
          * Строит объект Location, запрашивая у пользователя значения X, Y и Name.
+         *
          * @return новый объект Location с введенными координатами и именем.
          */
         @Override
@@ -46,6 +48,7 @@ public class Location extends Component {
 
         /**
          * Запрашивает у пользователя ввод имени.
+         *
          * @return введенное имя.
          */
         public String askName() {
@@ -68,6 +71,7 @@ public class Location extends Component {
 
         /**
          * Запрашивает у пользователя ввод координаты X.
+         *
          * @return введенная координата X.
          */
         public float askX() {
@@ -87,6 +91,7 @@ public class Location extends Component {
 
         /**
          * Запрашивает у пользователя ввод координаты Y.
+         *
          * @return введенная координата Y.
          */
         public Float askY() {

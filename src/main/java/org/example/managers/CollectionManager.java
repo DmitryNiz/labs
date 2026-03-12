@@ -15,6 +15,7 @@ import java.util.*;
 
 /**
  * Класс управляющий коллекциями.
+ *
  * @author DmitryNiz
  */
 public class CollectionManager {
@@ -40,6 +41,7 @@ public class CollectionManager {
 
     /**
      * Находит элемент коллекции по его ID.
+     *
      * @param id ID необходимый для поиска.
      * @return элемент коллекции с заданным ID.
      * @throws ThereIsNoIdException когда в коллекции нет элемента с заданным ID.
@@ -90,6 +92,7 @@ public class CollectionManager {
 
     /**
      * Добавляет новый элемент в коллекцию уникальных значений паспортных данных.
+     *
      * @param string паспортные данные.
      * @throws NotOriginalPassIdException если такие паспортные данные уже есть.
      */

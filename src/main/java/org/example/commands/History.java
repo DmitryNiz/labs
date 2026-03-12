@@ -7,8 +7,9 @@ import java.util.List;
 /**
  * Команда выводит 11 последних команд нумерованным списком.
  * Наследуется от Command.
- * @see Command
+ *
  * @author DmitryNiz
+ * @see Command
  */
 public class History extends Command {
     private final CommandManager commandManager;
@@ -21,6 +22,7 @@ public class History extends Command {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

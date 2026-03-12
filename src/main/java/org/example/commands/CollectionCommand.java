@@ -5,8 +5,9 @@ import org.example.managers.CollectionManager;
 /**
  * Класс описывающий команды работающие с коллекцией.
  * Наследуется от Command.
- * @see Command
+ *
  * @author DmitryNiz
+ * @see Command
  */
 public class CollectionCommand extends Command {
     private CollectionManager collectionManager;

@@ -1,6 +1,5 @@
 package org.example.managers;
 
-import org.example.commands.CollectionCommand;
 import org.example.commands.Command;
 import org.example.commands.CommandWithArgs;
 import org.example.exceptions.NotEnoughArgumentsException;
@@ -10,6 +9,7 @@ import java.util.*;
 
 /**
  * Класс управляющий командами.
+ *
  * @author DmitryNiz
  */
 public class CommandManager {
@@ -18,9 +18,10 @@ public class CommandManager {
 
     /**
      * Определяет команду, полученную на ввод.
+     *
      * @param pattern ввод
      * @param scanner где получена
-     * @throws ThereIsNoCommandException если такой команды нет
+     * @throws ThereIsNoCommandException   если такой команды нет
      * @throws NotEnoughArgumentsException если недостаточно аргументов
      */
     public void detectCommand(String pattern, Scanner scanner) throws ThereIsNoCommandException, NotEnoughArgumentsException {
@@ -52,7 +53,8 @@ public class CommandManager {
 
     /**
      * Добавляет новую команду в реестр команд
-     * @param key название команды
+     *
+     * @param key     название команды
      * @param command объект команды
      */
     public void addNewElement(String key, Command command) {
@@ -61,6 +63,7 @@ public class CommandManager {
 
     /**
      * Добавляет команду в историю выполненных команд
+     *
      * @param command выполненная команда
      */
     public void addNewCommandToHistory(Command command) {

@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 /**
  * Абстрактная команда имеющая имя, описание и сканер определяющий ввод
+ *
  * @author DmitryNiz
  */
 public class Command implements Executable {
@@ -18,10 +19,12 @@ public class Command implements Executable {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override
-    public void execute(String[] args) {}
+    public void execute(String[] args) {
+    }
 
     /**
      * @return имя команды

@@ -10,8 +10,9 @@ import java.util.List;
 /**
  * Команда выводит значения поля studentsCount всех элементов в порядке убывания.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class PrintFieldDescendingStudentsCount extends CollectionCommand {
 
@@ -21,6 +22,7 @@ public class PrintFieldDescendingStudentsCount extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

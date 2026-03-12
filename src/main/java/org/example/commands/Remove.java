@@ -5,8 +5,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда удаляет элемент по его id.
  * Наследуется от CommandWithArgs.
- * @see CommandWithArgs
+ *
  * @author DmitryNiz
+ * @see CommandWithArgs
  */
 public class Remove extends CommandWithArgs {
     public Remove(CollectionManager collectionManager) {
@@ -15,6 +16,7 @@ public class Remove extends CommandWithArgs {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

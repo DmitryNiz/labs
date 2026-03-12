@@ -6,8 +6,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда добавляет новый элемент в коллекцию.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class Add extends CollectionCommand {
     public Add(CollectionManager collectionManager) {
@@ -16,6 +17,7 @@ public class Add extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override

@@ -6,8 +6,9 @@ import org.example.managers.CollectionManager;
 /**
  * Команда выводит строковое представление всех элементов коллекции.
  * Наследуется от CollectionCommand.
- * @see CollectionCommand
+ *
  * @author DmitryNiz
+ * @see CollectionCommand
  */
 public class Show extends CollectionCommand {
 
@@ -17,6 +18,7 @@ public class Show extends CollectionCommand {
 
     /**
      * Метод исполнения команды.
+     *
      * @param args параметры исполнения (там где нужны).
      */
     @Override
@@ -25,7 +27,7 @@ public class Show extends CollectionCommand {
             for (Component group : getCollectionManager().getCollection()) {
                 System.out.print(group.toString());
             }
-        }else {
+        } else {
             System.out.println("Коллекция пуста!");
         }
     }
