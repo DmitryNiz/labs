@@ -106,7 +106,7 @@ public class CollectionManager {
      */
     public int getMaxId() {
         if (!collection.isEmpty()) {
-            Optional<StudyGroup> element = collection.stream().min(Comparator.comparingInt(studyGroup -> studyGroup.getId()));
+            Optional<StudyGroup> element = collection.stream().max(Comparator.comparingInt(studyGroup -> studyGroup.getId()));
             return element.get().getId() + 1;
         }
         return 1;
