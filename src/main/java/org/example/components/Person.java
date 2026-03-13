@@ -63,11 +63,11 @@ public class Person extends Component {
                 System.out.print("Введите имя :");
             }
             try {
-                String scannerLine = getScanner().nextLine();
+                String scannerLine = getScanner().nextLine().trim();
                 if (scannerLine.isEmpty()) throw new NumberFormatException();
                 return scannerLine;
             } catch (NumberFormatException | NoSuchElementException e) {
-                System.out.println("Указаны не верные данные!");
+                System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
                 askName();
             }
             return null;
@@ -88,7 +88,7 @@ public class Person extends Component {
                 if (scannerLine.isEmpty() || variable <= 0) throw new NumberFormatException();
                 return variable;
             } catch (NumberFormatException | NoSuchElementException e) {
-                System.out.println("Указаны не верные данные!");
+                System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
                 askHeight();
             }
             return 0;
@@ -112,7 +112,7 @@ public class Person extends Component {
                 if (variable == 0) throw new NumberFormatException();
                 return variable;
             } catch (NumberFormatException | NoSuchElementException e) {
-                System.out.println("Указаны не верные данные!");
+                System.out.println("Указаны не верные данные! Поле может быть null, Значение поля должно быть больше 0.");
                 askWeight();
             }
             return null;
@@ -129,7 +129,7 @@ public class Person extends Component {
                 System.out.print("Введите паспортные данные :");
             }
             try {
-                String scannerLine = getScanner().nextLine();
+                String scannerLine = getScanner().nextLine().trim();
                 if (scannerLine.isEmpty() || scannerLine.length() > 39) throw new NumberFormatException();
                 CollectionManager.addNewPassId(scannerLine);
                 return scannerLine;
@@ -137,7 +137,8 @@ public class Person extends Component {
                 System.out.println("Такое Id уже указывалось");
                 askPassportId();
             } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные!");
+                System.out.println("Указаны не верные данные!" +
+                        "\nЗначение этого поля должно быть уникальным, Длина строки не должна быть больше 39, Поле не может быть null.");
                 askPassportId();
             }
             return null;

@@ -55,12 +55,12 @@ public class Coordinates extends Component {
                 System.out.print("Введите X координату :");
             }
             try {
-                String scannerLine = getScanner().nextLine();
+                String scannerLine = getScanner().nextLine().trim();
                 if (scannerLine.isEmpty()) throw new NumberFormatException();
                 Float variable = Float.parseFloat(scannerLine);
                 return variable;
             } catch (NumberFormatException | NoSuchElementException e) {
-                System.out.println("Указаны неверные данные!");
+                System.out.println("Указаны неверные данные! Значение поля должно быть больше -893, Поле не может быть null.");
                 askX();
             }
             return null;
@@ -76,7 +76,7 @@ public class Coordinates extends Component {
                 System.out.print("Введите Y координату :");
             }
             try {
-                String scannerLine = getScanner().nextLine();
+                String scannerLine = getScanner().nextLine().trim();
                 int variable = Integer.parseInt(scannerLine);
                 if (scannerLine.isEmpty() || variable < -893) throw new NumberFormatException();
                 return variable;
