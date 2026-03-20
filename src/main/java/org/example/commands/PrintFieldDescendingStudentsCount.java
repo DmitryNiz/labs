@@ -30,6 +30,6 @@ public class PrintFieldDescendingStudentsCount extends CollectionCommand {
         List<StudyGroup> list = new ArrayList<>(getCollectionManager().getCollection());
         list.sort(Comparator.comparingInt(StudyGroup::getStudentsCount));
         list.forEach(group ->
-                System.out.print(group.getStudentsCount()));
+                System.out.println(group.getStudentsCount()));
     }
 }

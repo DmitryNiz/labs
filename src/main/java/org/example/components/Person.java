@@ -66,11 +66,10 @@ public class Person extends Component {
                 String scannerLine = getScanner().nextLine().trim();
                 if (scannerLine.isEmpty()) throw new NumberFormatException();
                 return scannerLine;
-            } catch (NumberFormatException | NoSuchElementException e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
-                askName();
+                return askName();
             }
-            return null;
         }
 
         /**
@@ -83,15 +82,14 @@ public class Person extends Component {
                 System.out.print("Введите рост :");
             }
             try {
-                String scannerLine = getScanner().nextLine();
+                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
                 double variable = Double.parseDouble(scannerLine);
                 if (scannerLine.isEmpty() || variable <= 0) throw new NumberFormatException();
                 return variable;
-            } catch (NumberFormatException | NoSuchElementException e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
-                askHeight();
+                return askHeight();
             }
-            return 0;
         }
 
         /**
@@ -104,19 +102,17 @@ public class Person extends Component {
                 System.out.print("Введите вес :");
             }
             try {
-                String scannerLine = getScanner().nextLine();
+                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
                 if (scannerLine.isEmpty()) {
                     return null;
                 }
                 Float variable = Float.parseFloat(scannerLine);
-                if (variable == 0) throw new NumberFormatException();
+                if (variable <= 0) throw new NumberFormatException();
                 return variable;
-            } catch (NumberFormatException | NoSuchElementException e) {
+            } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Поле может быть null, Значение поля должно быть больше 0.");
-                askWeight();
+                return askWeight();
             }
-            return null;
-
         }
 
         /**
@@ -135,13 +131,12 @@ public class Person extends Component {
                 return scannerLine;
             } catch (NotOriginalPassIdException e) {
                 System.out.println("Такое Id уже указывалось");
-                askPassportId();
+                return askPassportId();
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные!" +
                         "\nЗначение этого поля должно быть уникальным, Длина строки не должна быть больше 39, Поле не может быть null.");
-                askPassportId();
+                return askPassportId();
             }
-            return null;
         }
 
         /**
@@ -176,5 +171,9 @@ public class Person extends Component {
         return Objects.equals(name, person.name) && height == person.height &&
                 Objects.equals(weight, person.weight) && Objects.equals(passportID, person.passportID)
                 && Objects.equals(location, person.location);
+    }
+
+    public double getLength() {
+        return name.length() + height;
     }
 }

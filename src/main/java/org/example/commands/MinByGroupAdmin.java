@@ -24,12 +24,12 @@ public class MinByGroupAdmin extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
-        int minHash = 1000000;
+        double minLength = 1000000;
         StudyGroup minStudyGroup = null;
         for (StudyGroup studyGroup : getCollectionManager().getCollection()) {
-            if (studyGroup.getGroupAdmin() != null && studyGroup.getGroupAdmin().hashCode() < minHash) {
+            if (studyGroup.getGroupAdmin() != null && studyGroup.getGroupAdmin().getLength() < minLength) {
                 minStudyGroup = studyGroup;
-                minHash = studyGroup.getGroupAdmin().hashCode();
+                minLength = studyGroup.getGroupAdmin().getLength();
             }
         }
         if (minStudyGroup == null) {

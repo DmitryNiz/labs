@@ -8,8 +8,10 @@ import org.example.managers.CommandManager;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.util.Set;
 
 /**
  * Команда исполняющая программу.
@@ -20,6 +22,7 @@ import java.util.Scanner;
  */
 public class ExecuteScript extends CommandWithArgs {
     private CommandManager commandManager;
+    Set<String> namesSet = new HashSet<>();
 
     public ExecuteScript(CollectionManager collectionManager, CommandManager commandManager) {
         super("execute_script", "считать и исполнить скрипт из указанного файла. В скрипте содержатся команды в таком же виде, в котором их вводит пользователь в интерактивном режиме.", collectionManager);
@@ -39,7 +42,12 @@ public class ExecuteScript extends CommandWithArgs {
             if (!scanner.hasNextLine()) throw new EmptyFileException();
             do {
                 String line = scanner.nextLine().trim();
-                if (line.contains(args[0] + " " + args[1])) throw new ExecuteRecursionException();
+                if (line.contains(args[0])) {
+                    String[] arguments = line.split(" +");
+                    String path = arguments[1];
+                    if (!namesSet.isEmpty() && namesSet.contains(path)) throw new ExecuteRecursionException();
+                    namesSet.add(path);
+                }
                 commandManager.detectCommand(line, scanner);
             } while (scanner.hasNextLine());
         } catch (EmptyFileException e) {
@@ -48,9 +56,8 @@ public class ExecuteScript extends CommandWithArgs {
             System.out.println("Нет файла");
         } catch (NoSuchElementException e) {
             System.out.println("Код в файле не полон");
-        } catch (ExecuteRecursionException e) {
-            System.out.println("Обнаружена рекурсия в файле");
         } finally {
+            namesSet.clear();
             Runner.setConsoleMode(true);
         }
     }

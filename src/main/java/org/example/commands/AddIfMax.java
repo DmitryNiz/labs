@@ -26,9 +26,8 @@ public class AddIfMax extends CollectionCommand {
     @Override
     public void execute(String[] args) {
         StudyGroup studyGroup = new StudyGroup.Builder(getScanner()).build();
-        int givenElementHash = studyGroup.hashCode();
-        Optional<StudyGroup> maxStudyGroup = getCollectionManager().getCollection().stream().max(Comparator.comparing(collection -> collection.hashCode()));
-        if (maxStudyGroup.hashCode() < givenElementHash) {
+        Optional<StudyGroup> maxStudyGroup = getCollectionManager().getCollection().stream().max(Comparator.comparingDouble(collection -> collection.getLength()));
+        if (maxStudyGroup.get().getLength() < studyGroup.getLength()) {
             getCollectionManager().getCollection().add(studyGroup);
         }
     }

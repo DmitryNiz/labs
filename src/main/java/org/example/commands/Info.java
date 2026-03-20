@@ -23,7 +23,7 @@ public class Info extends CollectionCommand {
     @Override
     public void execute(String[] args) {
         System.out.println("=== Информация о коллекции ===");
-        System.out.println("Имя коллекции: " + "Groups");
+        System.out.println("Имя коллекции: " + "Group");
         System.out.println("Тип коллекции: " + getCollectionManager().getCollection().getClass().getSimpleName());
         System.out.println("Размер: " + getCollectionManager().getCollection().size());
     }

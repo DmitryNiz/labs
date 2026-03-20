@@ -1,5 +1,6 @@
 package org.example.Runner;
 
+import org.example.exceptions.ExecuteRecursionException;
 import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.exceptions.ThereIsNoCommandException;
 import org.example.exceptions.ThereIsNoIdException;
@@ -42,6 +43,8 @@ public class Runner {
                     System.out.println("Введено неправильное ID");
                 } catch (NumberFormatException e) {
                     System.out.println("Неправильный тип данных!");
+                } catch (ExecuteRecursionException e) {
+                    System.out.println("Обнаружена рекурсия в файле");
                 }
             }
         } catch (NoSuchElementException e) {

@@ -27,7 +27,7 @@ public class PrintDescending extends CollectionCommand {
     @Override
     public void execute(String[] args) {
         List<StudyGroup> list = new ArrayList<>(getCollectionManager().getCollection());
-        list.sort(Comparator.comparingInt(StudyGroup::hashCode));
+        list.sort(Comparator.comparingDouble(StudyGroup::getLength));
         list.forEach(group ->
                 System.out.print(group.toString()));
     }

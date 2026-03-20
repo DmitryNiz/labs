@@ -3,6 +3,7 @@ package org.example.components;
 import org.example.Runner.Runner;
 
 import java.time.LocalDateTime;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -60,8 +61,8 @@ public class StudyGroup extends Component {
          */
         @Override
         public StudyGroup build() {
-            return new StudyGroup(askName(), askCoordinates(), askStudentsCount(), askAverageMark(),
-                    askFormOfEducation(), askSemester(), askGroupAdmin());
+                return new StudyGroup(askName(), askCoordinates(), askStudentsCount(), askAverageMark(),
+                        askFormOfEducation(), askSemester(), askGroupAdmin());
         }
 
         /**
@@ -94,9 +95,8 @@ public class StudyGroup extends Component {
                 return scannerLine;
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
-                askName();
+                return askName();
             }
-            return null;
         }
 
         /**
@@ -124,9 +124,8 @@ public class StudyGroup extends Component {
                 return variable;
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
-                askStudentsCount();
+                return askStudentsCount();
             }
-            return 0;
         }
 
         /**
@@ -139,7 +138,7 @@ public class StudyGroup extends Component {
                 System.out.print("Введите средний балл обучающихся :");
             }
             try {
-                String scannerLine = getScanner().nextLine().trim();
+                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
                 if (scannerLine.isEmpty()) {
                     return null;
                 }
@@ -148,9 +147,8 @@ public class StudyGroup extends Component {
                 return variable;
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
-                askAverageMark();
+                return askAverageMark();
             }
-            return null;
         }
 
         /**
@@ -160,18 +158,14 @@ public class StudyGroup extends Component {
          */
         public Person askGroupAdmin() {
             if (Runner.getConsoleMode()) {
-                System.out.print("Введите yes если хотите ввести Данные админа группы или нажмите enter :");
+                System.out.print("Введите что-нибудь если хотите ввести Данные админа группы или нажмите enter :");
             }
             String scannerLine = getScanner().nextLine().trim();
             if (scannerLine.isEmpty()) {
                 return null;
-            } else if (scannerLine.equals("yes")) {
-                return new Person.Builder(getScanner()).build();
             } else {
-                System.out.println("Указаны не верные данные!");
-                askGroupAdmin();
+                return new Person.Builder(getScanner()).build();
             }
-            return null;
         }
 
         /**
@@ -298,5 +292,9 @@ public class StudyGroup extends Component {
      */
     public static void setCount(int count) {
         StudyGroup.count = count;
+    }
+
+    public double getLength() {
+        return name.length() + studentsCount;
     }
 }

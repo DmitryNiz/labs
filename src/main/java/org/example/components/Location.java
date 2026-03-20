@@ -63,9 +63,8 @@ public class Location extends Component {
                 return scannerLine;
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные!");
-                askName();
+                return askName();
             }
-            return null;
         }
 
         /**
@@ -78,14 +77,13 @@ public class Location extends Component {
                 System.out.print("Введите X координату :");
             }
             try {
-                String scannerLine = getScanner().nextLine().trim();
+                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
                 Float variable = Float.parseFloat(scannerLine);
                 return variable;
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные!");
-                askX();
+                return askX();
             }
-            return 0;
         }
 
         /**
@@ -98,15 +96,14 @@ public class Location extends Component {
                 System.out.print("Введите Y координату :");
             }
             try {
-                String scannerLine = getScanner().nextLine().trim();
+                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
                 if (scannerLine.isEmpty()) throw new NumberFormatException();
                 Float variable = Float.parseFloat(scannerLine);
                 return variable;
             } catch (NumberFormatException e) {
                 System.out.println("Указаны не верные данные! Поле не может быть null.");
-                askY();
+                return askY();
             }
-            return null;
         }
     }
 

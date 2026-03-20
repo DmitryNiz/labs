@@ -22,7 +22,7 @@ public class RemoveLower extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
-        int givenElementHash = new StudyGroup.Builder(getScanner()).build().hashCode();
-        getCollectionManager().getCollection().removeIf(group -> group.hashCode() < givenElementHash);
+        double givenElementLength = new StudyGroup.Builder(getScanner()).build().getLength();
+        getCollectionManager().getCollection().removeIf(group -> group.getLength() < givenElementLength);
     }
 }
