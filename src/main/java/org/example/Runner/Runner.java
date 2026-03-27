@@ -37,7 +37,9 @@ public class Runner {
                 }
             }
         } catch (NoSuchElementException e) {
-
+            //ignore
+        } catch (Exception e) {
+            //ignore
         }
     }
 

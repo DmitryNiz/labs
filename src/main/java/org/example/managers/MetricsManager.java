@@ -33,8 +33,10 @@ public class MetricsManager {
         return failureCount;
     }
 
-    public void getMetrics() {
-
+    public void setMetrics(int successCount, int failureCount, long time) {
+        this.failureCount = failureCount;
+        this.successCount = successCount;
+        this.time = time;
     }
 }
 

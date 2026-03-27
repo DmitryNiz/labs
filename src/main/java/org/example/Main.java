@@ -1,5 +1,6 @@
 package org.example;
 
+import com.influxdb.v3.client.InfluxDBClient;
 import org.example.Runner.Runner;
 import org.example.commands.*;
 import org.example.components.StudyGroup;
@@ -43,8 +44,13 @@ public class Main {
         }};
 
         InfluxDBManager influxDBLoader = new InfluxDBManager(commandManager);
-        influxDBLoader.writeiInDB();
-        new Runner(commandManager).ConsoleMode();
-        influxDBLoader.stopFlushing();
+        try (InfluxDBClient client = InfluxDBClient.getInstance(influxDBLoader.getHost(), influxDBLoader.getToken(), "Metrics")) {
+            influxDBLoader.queryData(client);
+            influxDBLoader.writeiInDB(client);
+            new Runner(commandManager).ConsoleMode();
+            influxDBLoader.stopFlushing();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
