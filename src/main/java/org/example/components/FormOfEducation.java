@@ -33,15 +33,16 @@ public enum FormOfEducation {
          */
         @Override
         public FormOfEducation build() {
-            if (getScanner() == Runner.getScanner()) {
-                System.out.print("Варианты ввода : distance_education, full_time_education, evening_classes.\n" +
-                        "Введите форму обучения :");
-            }
-            try {
-                return valueOf(getScanner().nextLine().trim().toUpperCase());
-            } catch (IllegalArgumentException e) {
-                System.out.println("Нет такого варианта ввода!");
-                return build();
+            while (true) {
+                if (getScanner() == Runner.getScanner()) {
+                    System.out.print("Варианты ввода : distance_education, full_time_education, evening_classes.\n" +
+                            "Введите форму обучения :");
+                }
+                try {
+                    return valueOf(getScanner().nextLine().trim().toUpperCase());
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Нет такого варианта ввода!");
+                }
             }
         }
     }

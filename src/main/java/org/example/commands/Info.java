@@ -1,5 +1,6 @@
 package org.example.commands;
 
+import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CollectionManager;
 
 /**
@@ -22,9 +23,18 @@ public class Info extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
-        System.out.println("=== Информация о коллекции ===");
-        System.out.println("Имя коллекции: " + "Group");
-        System.out.println("Тип коллекции: " + getCollectionManager().getCollection().getClass().getSimpleName());
-        System.out.println("Размер: " + getCollectionManager().getCollection().size());
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 1) throw new NotEnoughArgumentsException();
+            System.out.println("=== Информация о коллекции ===");
+            System.out.println("Имя коллекции: " + "Group");
+            System.out.println("Тип коллекции: " + getCollectionManager().getCollection().getClass().getSimpleName());
+            System.out.println("Размер: " + getCollectionManager().getCollection().size());
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
+        }
     }
 }

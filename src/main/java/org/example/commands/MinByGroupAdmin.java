@@ -1,6 +1,7 @@
 package org.example.commands;
 
 import org.example.components.StudyGroup;
+import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CollectionManager;
 
 /**
@@ -24,18 +25,27 @@ public class MinByGroupAdmin extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
-        double minLength = 1000000;
-        StudyGroup minStudyGroup = null;
-        for (StudyGroup studyGroup : getCollectionManager().getCollection()) {
-            if (studyGroup.getGroupAdmin() != null && studyGroup.getGroupAdmin().getLength() < minLength) {
-                minStudyGroup = studyGroup;
-                minLength = studyGroup.getGroupAdmin().getLength();
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 1) throw new NotEnoughArgumentsException();
+            double minLength = 1000000;
+            StudyGroup minStudyGroup = null;
+            for (StudyGroup studyGroup : getCollectionManager().getCollection()) {
+                if (studyGroup.getGroupAdmin() != null && studyGroup.getGroupAdmin().getLength() < minLength) {
+                    minStudyGroup = studyGroup;
+                    minLength = studyGroup.getGroupAdmin().getLength();
+                }
             }
-        }
-        if (minStudyGroup == null) {
-            System.out.println("Элементы с groupAdmin не равным null отсутствуют");
-        } else {
-            System.out.print(minStudyGroup);
+            if (minStudyGroup == null) {
+                System.out.println("Элементы с groupAdmin не равным null отсутствуют");
+            } else {
+                System.out.print(minStudyGroup);
+            }
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
         }
     }
 }

@@ -1,6 +1,7 @@
 package org.example.commands;
 
 import org.example.Runner.Runner;
+import org.example.exceptions.NotEnoughArgumentsException;
 
 /**
  * Команда прекращающая работу программы.
@@ -22,6 +23,15 @@ public class Exit extends Command {
      */
     @Override
     public void execute(String[] args) {
-        Runner.setExitParameterTrue();
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 1) throw new NotEnoughArgumentsException();
+            Runner.setExitParameterTrue();
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
+        }
     }
 }

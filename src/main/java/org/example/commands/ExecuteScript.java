@@ -3,6 +3,7 @@ package org.example.commands;
 import org.example.Runner.Runner;
 import org.example.exceptions.EmptyFileException;
 import org.example.exceptions.ExecuteRecursionException;
+import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CollectionManager;
 import org.example.managers.CommandManager;
 
@@ -36,8 +37,10 @@ public class ExecuteScript extends CommandWithArgs {
      */
     @Override
     public void execute(String[] args) {
+        long startTime = System.nanoTime();
         Runner.setConsoleMode(false);
         try {
+            if (args.length != 2) throw new NotEnoughArgumentsException();
             Scanner scanner = new Scanner(new File(args[1]));
             if (!scanner.hasNextLine()) throw new EmptyFileException();
             do {
@@ -50,12 +53,23 @@ public class ExecuteScript extends CommandWithArgs {
                 }
                 commandManager.detectCommand(line, scanner);
             } while (scanner.hasNextLine());
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
         } catch (EmptyFileException e) {
             System.out.println("Файл пуст");
+            getMetricsManager().failure();
         } catch (FileNotFoundException e) {
             System.out.println("Нет файла");
+            getMetricsManager().failure();
         } catch (NoSuchElementException e) {
             System.out.println("Код в файле не полон");
+            getMetricsManager().failure();
+        } catch (ExecuteRecursionException e) {
+            System.out.println("Обнаружена рекурсия в файле");
+            getMetricsManager().failure();
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
         } finally {
             namesSet.clear();
             Runner.setConsoleMode(true);

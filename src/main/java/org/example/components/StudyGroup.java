@@ -18,7 +18,7 @@ public class StudyGroup extends Component {
     private int id;
     private String name; //Поле не может быть null, Строка не может быть пустой
     private Coordinates coordinates; //Поле не может быть null
-    private java.time.LocalDateTime creationDate; //Поле не может быть null, Значение этого поля должно генерироваться автоматически
+    private LocalDateTime creationDate; //Поле не может быть null, Значение этого поля должно генерироваться автоматически
     private int studentsCount; //Значение поля должно быть больше 0
     private Double averageMark; //Значение поля должно быть больше 0, Поле может быть null
     private FormOfEducation formOfEducation; //Поле не может быть null
@@ -86,16 +86,17 @@ public class StudyGroup extends Component {
          * @return введенное имя.
          */
         public String askName() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите имя :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim();
-                if (scannerLine.isEmpty()) throw new NumberFormatException();
-                return scannerLine;
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
-                return askName();
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите имя :");
+                }
+                try {
+                    String scannerLine = getScanner().nextLine().trim();
+                    if (scannerLine.isEmpty()) throw new NumberFormatException();
+                    return scannerLine;
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
+                }
             }
         }
 
@@ -114,17 +115,18 @@ public class StudyGroup extends Component {
          * @return введенное количество.
          */
         public int askStudentsCount() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите количество студентов в группе :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim();
-                int variable = Integer.parseInt(scannerLine);
-                if (variable <= 0) throw new NumberFormatException();
-                return variable;
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
-                return askStudentsCount();
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите количество студентов в группе :");
+                }
+                try {
+                    String scannerLine = getScanner().nextLine().trim();
+                    int variable = Integer.parseInt(scannerLine);
+                    if (variable <= 0) throw new NumberFormatException();
+                    return variable;
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
+                }
             }
         }
 
@@ -134,20 +136,21 @@ public class StudyGroup extends Component {
          * @return введенное средний балл.
          */
         public Double askAverageMark() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите средний балл обучающихся :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
-                if (scannerLine.isEmpty()) {
-                    return null;
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите средний балл обучающихся :");
                 }
-                Double variable = Double.parseDouble(scannerLine);
-                if (variable <= 0) throw new NumberFormatException();
-                return variable;
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
-                return askAverageMark();
+                try {
+                    String scannerLine = getScanner().nextLine().trim().replace(',', '.');
+                    if (scannerLine.isEmpty()) {
+                        return null;
+                    }
+                    Double variable = Double.parseDouble(scannerLine);
+                    if (variable <= 0) throw new NumberFormatException();
+                    return variable;
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
+                }
             }
         }
 
@@ -157,14 +160,16 @@ public class StudyGroup extends Component {
          * @return Person.
          */
         public Person askGroupAdmin() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите что-нибудь если хотите ввести Данные админа группы или нажмите enter :");
-            }
-            String scannerLine = getScanner().nextLine().trim();
-            if (scannerLine.isEmpty()) {
-                return null;
-            } else {
-                return new Person.Builder(getScanner()).build();
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите что-нибудь если хотите ввести Данные админа группы или нажмите enter :");
+                }
+                String scannerLine = getScanner().nextLine().trim();
+                if (scannerLine.isEmpty()) {
+                    return null;
+                } else {
+                    return new Person.Builder(getScanner()).build();
+                }
             }
         }
 

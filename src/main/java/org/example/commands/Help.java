@@ -1,5 +1,7 @@
 package org.example.commands;
 
+import org.example.Runner.Runner;
+import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CommandManager;
 
 /**
@@ -24,8 +26,17 @@ public class Help extends Command {
      */
     @Override
     public void execute(String[] args) {
-        commandManager.getCommands().forEach((key, element) -> {
-            System.out.println(key + " : " + element.getDescription());
-        });
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 1) throw new NotEnoughArgumentsException();
+            commandManager.getCommands().forEach((key, element) -> {
+                System.out.println(key + " : " + element.getDescription());
+            });
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
+        }
     }
 }

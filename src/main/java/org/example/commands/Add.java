@@ -1,6 +1,7 @@
 package org.example.commands;
 
 import org.example.components.StudyGroup;
+import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CollectionManager;
 
 /**
@@ -22,6 +23,15 @@ public class Add extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
-        getCollectionManager().getCollection().add(new StudyGroup.Builder(getScanner()).build());
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 1) throw new NotEnoughArgumentsException();
+            getCollectionManager().getCollection().add(new StudyGroup.Builder(getScanner()).build());
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
+        }
     }
 }

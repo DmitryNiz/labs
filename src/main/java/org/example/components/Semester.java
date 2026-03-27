@@ -33,14 +33,15 @@ public enum Semester {
          */
         @Override
         public Semester build() {
-            if (getScanner() == Runner.getScanner()) {
-                System.out.print("варианты ввода : second, fourth, sixth.\nВведите семестр :");
-            }
-            try {
-                return valueOf(getScanner().nextLine().trim().toUpperCase());
-            } catch (IllegalArgumentException e) {
-                System.out.println("Нет такого варианта ввода!");
-                return build();
+            while (true) {
+                if (getScanner() == Runner.getScanner()) {
+                    System.out.print("варианты ввода : second, fourth, sixth.\nВведите семестр :");
+                }
+                try {
+                    return valueOf(getScanner().nextLine().trim().toUpperCase());
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Нет такого варианта ввода!");
+                }
             }
         }
     }

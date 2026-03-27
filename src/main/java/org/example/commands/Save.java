@@ -1,5 +1,6 @@
 package org.example.commands;
 
+import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CollectionManager;
 
 /**
@@ -21,6 +22,15 @@ public class Save extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
-        getCollectionManager().writeInFile();
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 1) throw new NotEnoughArgumentsException();
+            getCollectionManager().writeInFile();
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
+        }
     }
 }

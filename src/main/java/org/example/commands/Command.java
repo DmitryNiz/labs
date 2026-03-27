@@ -1,5 +1,7 @@
 package org.example.commands;
 
+import org.example.managers.MetricsManager;
+
 import java.util.Scanner;
 
 /**
@@ -11,6 +13,7 @@ public class Command implements Executable {
     private final String name;
     private final String description;
     private Scanner scanner;
+    private final MetricsManager metricsManager = new MetricsManager();
 
     public Command(String name, String description) {
         this.name = name;
@@ -54,5 +57,9 @@ public class Command implements Executable {
      */
     public Scanner getScanner() {
         return scanner;
+    }
+
+    public MetricsManager getMetricsManager() {
+        return metricsManager;
     }
 }

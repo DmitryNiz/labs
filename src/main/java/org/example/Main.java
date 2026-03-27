@@ -5,12 +5,14 @@ import org.example.commands.*;
 import org.example.components.StudyGroup;
 import org.example.managers.CollectionManager;
 import org.example.managers.CommandManager;
+import org.example.managers.InfluxDBManager;
 
 
 public class Main {
     public static void main(String[] args) {
 
         String filePath = System.getenv("STUDENTS_FILE_PATH");
+
 
         if (filePath == null || filePath.isEmpty()) {
             System.out.println("Переменная окружения STUDENTS_FILE_PATH не задана!");
@@ -40,6 +42,9 @@ public class Main {
             addNewElement("add_if_max", new AddIfMax(collectionManager));
         }};
 
+        InfluxDBManager influxDBLoader = new InfluxDBManager(commandManager);
+        influxDBLoader.writeiInDB();
         new Runner(commandManager).ConsoleMode();
+        influxDBLoader.stopFlushing();
     }
 }

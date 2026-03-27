@@ -59,16 +59,17 @@ public class Person extends Component {
          * @return введенное имя.
          */
         public String askName() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите имя :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim();
-                if (scannerLine.isEmpty()) throw new NumberFormatException();
-                return scannerLine;
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
-                return askName();
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите имя :");
+                }
+                try {
+                    String scannerLine = getScanner().nextLine().trim();
+                    if (scannerLine.isEmpty()) throw new NumberFormatException();
+                    return scannerLine;
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные! Поле не может быть null, Строка не может быть пустой.");
+                }
             }
         }
 
@@ -78,17 +79,18 @@ public class Person extends Component {
          * @return введенный рост.
          */
         public double askHeight() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите рост :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
-                double variable = Double.parseDouble(scannerLine);
-                if (scannerLine.isEmpty() || variable <= 0) throw new NumberFormatException();
-                return variable;
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
-                return askHeight();
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите рост :");
+                }
+                try {
+                    String scannerLine = getScanner().nextLine().trim().replace(',', '.');
+                    double variable = Double.parseDouble(scannerLine);
+                    if (scannerLine.isEmpty() || variable <= 0) throw new NumberFormatException();
+                    return variable;
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные! Значение поля должно быть больше 0.");
+                }
             }
         }
 
@@ -98,20 +100,21 @@ public class Person extends Component {
          * @return введенный вес.
          */
         public Float askWeight() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите вес :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim().replace(',', '.');
-                if (scannerLine.isEmpty()) {
-                    return null;
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите вес :");
                 }
-                Float variable = Float.parseFloat(scannerLine);
-                if (variable <= 0) throw new NumberFormatException();
-                return variable;
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные! Поле может быть null, Значение поля должно быть больше 0.");
-                return askWeight();
+                try {
+                    String scannerLine = getScanner().nextLine().trim().replace(',', '.');
+                    if (scannerLine.isEmpty()) {
+                        return null;
+                    }
+                    Float variable = Float.parseFloat(scannerLine);
+                    if (variable <= 0) throw new NumberFormatException();
+                    return variable;
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные! Поле может быть null, Значение поля должно быть больше 0.");
+                }
             }
         }
 
@@ -121,21 +124,21 @@ public class Person extends Component {
          * @return введенные данные паспорта.
          */
         public String askPassportId() {
-            if (Runner.getConsoleMode()) {
-                System.out.print("Введите паспортные данные :");
-            }
-            try {
-                String scannerLine = getScanner().nextLine().trim();
-                if (scannerLine.isEmpty() || scannerLine.length() > 39) throw new NumberFormatException();
-                CollectionManager.addNewPassId(scannerLine);
-                return scannerLine;
-            } catch (NotOriginalPassIdException e) {
-                System.out.println("Такое Id уже указывалось");
-                return askPassportId();
-            } catch (NumberFormatException e) {
-                System.out.println("Указаны не верные данные!" +
-                        "\nЗначение этого поля должно быть уникальным, Длина строки не должна быть больше 39, Поле не может быть null.");
-                return askPassportId();
+            while (true) {
+                if (Runner.getConsoleMode()) {
+                    System.out.print("Введите паспортные данные :");
+                }
+                try {
+                    String scannerLine = getScanner().nextLine().trim();
+                    if (scannerLine.isEmpty() || scannerLine.length() > 39) throw new NumberFormatException();
+                    CollectionManager.addNewPassId(scannerLine);
+                    return scannerLine;
+                } catch (NotOriginalPassIdException e) {
+                    System.out.println("Такое Id уже указывалось");
+                } catch (NumberFormatException e) {
+                    System.out.println("Указаны не верные данные!" +
+                            "\nЗначение этого поля должно быть уникальным, Длина строки не должна быть больше 39, Поле не может быть null.");
+                }
             }
         }
 

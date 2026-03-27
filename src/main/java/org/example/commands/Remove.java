@@ -1,5 +1,7 @@
 package org.example.commands;
 
+import org.example.exceptions.NotEnoughArgumentsException;
+import org.example.exceptions.ThereIsNoIdException;
 import org.example.managers.CollectionManager;
 
 /**
@@ -21,6 +23,21 @@ public class Remove extends CommandWithArgs {
      */
     @Override
     public void execute(String[] args) {
+        long startTime = System.nanoTime();
+        try {
+            if (args.length != 2) throw new NotEnoughArgumentsException();
         getCollectionManager().getCollection().remove(getCollectionManager().getElementById(Integer.parseInt(args[1])));
+            getMetricsManager().success();
+            getMetricsManager().addTime(System.nanoTime() - startTime);
+        } catch (NotEnoughArgumentsException e) {
+            System.out.println("Неточное число аргументов аргументов");
+            getMetricsManager().failure();
+        } catch (ThereIsNoIdException e) {
+            System.out.println("Введено неправильное ID");
+            getMetricsManager().failure();
+        } catch (NumberFormatException e) {
+            System.out.println("Неправильный тип данных!");
+            getMetricsManager().failure();
+        }
     }
 }

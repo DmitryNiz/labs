@@ -1,9 +1,6 @@
 package org.example.Runner;
 
-import org.example.exceptions.ExecuteRecursionException;
-import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.exceptions.ThereIsNoCommandException;
-import org.example.exceptions.ThereIsNoIdException;
 import org.example.managers.CommandManager;
 
 import java.util.NoSuchElementException;
@@ -37,14 +34,6 @@ public class Runner {
                     commandManager.detectCommand(scanner.nextLine().trim(), scanner);
                 } catch (ThereIsNoCommandException e) {
                     System.out.println("Нет такой команды");
-                } catch (NotEnoughArgumentsException e) {
-                    System.out.println("Неточное число аргументов аргументов");
-                } catch (ThereIsNoIdException e) {
-                    System.out.println("Введено неправильное ID");
-                } catch (NumberFormatException e) {
-                    System.out.println("Неправильный тип данных!");
-                } catch (ExecuteRecursionException e) {
-                    System.out.println("Обнаружена рекурсия в файле");
                 }
             }
         } catch (NoSuchElementException e) {

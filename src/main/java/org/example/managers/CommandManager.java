@@ -30,12 +30,9 @@ public class CommandManager {
         String commandName = args[0];
         if (!Commands.containsKey(commandName)) throw new ThereIsNoCommandException();
         Commands.get(commandName).setScanner(scanner);
-        if ((args.length == 1 && !(Commands.get(commandName) instanceof CommandWithArgs)) || (args.length == 2 && Commands.get(commandName) instanceof CommandWithArgs)) {
-            Commands.get(commandName).execute(args);
-            addNewCommandToHistory(Commands.get(commandName));
-        } else {
-            throw new NotEnoughArgumentsException();
-        }
+        Commands.get(commandName).execute(args);
+        addNewCommandToHistory(Commands.get(commandName));
+
     }
 
     /**
