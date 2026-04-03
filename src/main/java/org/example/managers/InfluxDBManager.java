@@ -3,30 +3,27 @@ package org.example.managers;
 import com.influxdb.v3.client.InfluxDBClient;
 import com.influxdb.v3.client.Point;
 import com.influxdb.v3.client.write.WriteOptions;
-import org.example.commands.Command;
 
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 
 public class InfluxDBManager {
-    private final ScheduledExecutorService scheduler;
     private final CommandManager commandManager;
+    private final ScheduledExecutorService scheduler;
     private final String host = "https://us-east-1-1.aws.cloud2.influxdata.com:443";
     private final char[] token = System.getenv("INFLUXDB_TOKEN").toCharArray();
     private final String database = "Metrics";
 
-    public InfluxDBManager(CommandManager commandManager){
-        this.scheduler = Executors.newSingleThreadScheduledExecutor();
+    public InfluxDBManager(CommandManager commandManager, ScheduledExecutorService scheduler){
         this.commandManager = commandManager;
+        this.scheduler = scheduler;
     }
 
     public void writeiInDB(InfluxDBClient client) {
-        scheduler.scheduleAtFixedRate(() -> {
             List<Point> points = new ArrayList<>();
             commandManager.getCommands().forEach((key, element) -> {
                 points.add( Point.measurement("Metrics")
@@ -44,7 +41,6 @@ public class InfluxDBManager {
                 System.err.println("Failed to write data");
                 e.printStackTrace();
             }
-        }, 0, 80, TimeUnit.SECONDS);
     }
 
     public void stopFlushing() {
@@ -85,4 +81,6 @@ public class InfluxDBManager {
     public char[] getToken() {
         return token;
     }
+
+
 }

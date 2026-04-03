@@ -8,10 +8,15 @@ import org.example.managers.CollectionManager;
 import org.example.managers.CommandManager;
 import org.example.managers.InfluxDBManager;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+
 
 public class Main {
     public static void main(String[] args) {
 
+        final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();;
         String filePath = System.getenv("STUDENTS_FILE_PATH");
 
 
@@ -24,33 +29,39 @@ public class Main {
         collectionManager.readOutOfFile();
         StudyGroup.setCount(collectionManager.getMaxId());
 
-        var commandManager = new CommandManager() {{
-            addNewElement("help", new Help(this));
-            addNewElement("exit", new Exit());
-            addNewElement("history", new History(this));
-            addNewElement("add", new Add(collectionManager));
-            addNewElement("show", new Show(collectionManager));
-            addNewElement("info", new Info(collectionManager));
-            addNewElement("remove_by_id", new Remove(collectionManager));
-            addNewElement("remove_lower", new RemoveLower(collectionManager));
-            addNewElement("clear", new Clear(collectionManager));
-            addNewElement("update", new Update(collectionManager));
-            addNewElement("min_by_group_admin", new MinByGroupAdmin(collectionManager));
-            addNewElement("print_field_descending_students_count", new PrintFieldDescendingStudentsCount(collectionManager));
-            addNewElement("print_descending", new PrintDescending(collectionManager));
-            addNewElement("execute_script", new ExecuteScript(collectionManager, this));
-            addNewElement("save", new Save(collectionManager));
-            addNewElement("add_if_max", new AddIfMax(collectionManager));
-        }};
+        CommandManager commandManager = new CommandManager();
+        InfluxDBManager influxDBLoader = new InfluxDBManager(commandManager, scheduler);
+        Runner runner = new Runner(commandManager, influxDBLoader);
 
-        InfluxDBManager influxDBLoader = new InfluxDBManager(commandManager);
+        commandManager.addNewElement("help", new Help(commandManager));
+        commandManager.addNewElement("exit", new Exit(runner));
+        commandManager.addNewElement("history", new History(commandManager));
+        commandManager.addNewElement("add", new Add(collectionManager, runner));
+        commandManager.addNewElement("show", new Show(collectionManager));
+        commandManager.addNewElement("info", new Info(collectionManager));
+        commandManager.addNewElement("remove_by_id", new Remove(collectionManager));
+        commandManager.addNewElement("remove_lower", new RemoveLower(collectionManager));
+        commandManager.addNewElement("clear", new Clear(collectionManager));
+        commandManager.addNewElement("update", new Update(collectionManager));
+        commandManager.addNewElement("min_by_group_admin", new MinByGroupAdmin(collectionManager));
+        commandManager.addNewElement("print_field_descending_students_count", new PrintFieldDescendingStudentsCount(collectionManager));
+        commandManager.addNewElement("print_descending", new PrintDescending(collectionManager));
+        commandManager.addNewElement("execute_script", new ExecuteScript(collectionManager, commandManager));
+        commandManager.addNewElement("save", new Save(collectionManager));
+        commandManager.addNewElement("add_if_max", new AddIfMax(collectionManager));
+
+
+
         try (InfluxDBClient client = InfluxDBClient.getInstance(influxDBLoader.getHost(), influxDBLoader.getToken(), "Metrics")) {
             influxDBLoader.queryData(client);
-            influxDBLoader.writeiInDB(client);
-            new Runner(commandManager).ConsoleMode();
-            influxDBLoader.stopFlushing();
+            scheduler.scheduleAtFixedRate(() -> {
+                influxDBLoader.writeiInDB(client);
+            }, 0, 30, TimeUnit.SECONDS);
+            runner.ConsoleMode();
         } catch (Exception e) {
             throw new RuntimeException(e);
+        } finally {
+            influxDBLoader.stopFlushing();
         }
     }
 }

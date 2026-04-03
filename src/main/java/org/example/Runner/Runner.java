@@ -1,7 +1,9 @@
 package org.example.Runner;
 
+import com.influxdb.v3.client.InfluxDBClient;
 import org.example.exceptions.ThereIsNoCommandException;
 import org.example.managers.CommandManager;
+import org.example.managers.InfluxDBManager;
 
 import java.util.NoSuchElementException;
 import java.util.Scanner;
@@ -14,12 +16,15 @@ public class Runner {
 
     private CommandManager commandManager;
     private static Scanner scanner = new Scanner(System.in);
-    private static boolean exitParameter = false;
+    private boolean exitParameter = false;
     private static boolean consoleMode = true;
+    private InfluxDBManager influxDBManager;
 
 
-    public Runner(CommandManager commandManager) {
+
+    public Runner(CommandManager commandManager, InfluxDBManager influxDBManager) {
         this.commandManager = commandManager;
+        this.influxDBManager = influxDBManager;
     }
 
     /**
@@ -46,8 +51,15 @@ public class Runner {
     /**
      * Устанавливает флаг завершения программы
      */
-    public static void setExitParameterTrue() {
-        exitParameter = true;
+    public void setExitParameterTrue() {
+        try (InfluxDBClient client = InfluxDBClient.getInstance(influxDBManager.getHost(), influxDBManager.getToken(), "Metrics")) {
+            influxDBManager.writeiInDB(client);
+        } catch (Exception e) {
+            //
+        } finally {
+            influxDBManager.stopFlushing();
+            exitParameter = true;
+        }
     }
 
     /**
@@ -71,5 +83,3 @@ public class Runner {
         return consoleMode;
     }
 }
-
-

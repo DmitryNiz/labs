@@ -1,5 +1,6 @@
 package org.example.commands;
 
+import org.example.Runner.Runner;
 import org.example.components.StudyGroup;
 import org.example.exceptions.NotEnoughArgumentsException;
 import org.example.managers.CollectionManager;
@@ -12,8 +13,10 @@ import org.example.managers.CollectionManager;
  * @see CollectionCommand
  */
 public class Add extends CollectionCommand {
-    public Add(CollectionManager collectionManager) {
+    private Runner runner;
+    public Add(CollectionManager collectionManager, Runner runner) {
         super("add", "добавить новый элемент в коллекцию", collectionManager);
+        this.runner = runner;
     }
 
     /**
@@ -23,6 +26,10 @@ public class Add extends CollectionCommand {
      */
     @Override
     public void execute(String[] args) {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            getMetricsManager().failure();
+            runner.setExitParameterTrue();
+        }));
         long startTime = System.nanoTime();
         try {
             if (args.length != 1) throw new NotEnoughArgumentsException();

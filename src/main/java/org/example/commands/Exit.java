@@ -11,9 +11,10 @@ import org.example.exceptions.NotEnoughArgumentsException;
  * @see Command
  */
 public class Exit extends Command {
-
-    public Exit() {
+    private Runner runner;
+    public Exit(Runner runner) {
         super("exit", "завершить программу (без сохранения в файл)");
+        this.runner = runner;
     }
 
     /**
@@ -26,12 +27,13 @@ public class Exit extends Command {
         long startTime = System.nanoTime();
         try {
             if (args.length != 1) throw new NotEnoughArgumentsException();
-            Runner.setExitParameterTrue();
             getMetricsManager().success();
             getMetricsManager().addTime(System.nanoTime() - startTime);
         } catch (NotEnoughArgumentsException e) {
             System.out.println("Неточное число аргументов аргументов");
             getMetricsManager().failure();
+        } finally {
+            runner.setExitParameterTrue();
         }
     }
 }
